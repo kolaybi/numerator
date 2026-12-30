@@ -13,7 +13,7 @@ class Formatter
     {
         $prefixSeparator = Config::get('numerator.database.prefix_separator');
         $suffixSeparator = Config::get('numerator.database.suffix_separator');
-        $currentDate = Carbon::now();
+        $currentDate = Carbon::now('Europe/Istanbul');
 
         $formatVariables = [
             NumeratorFormatVariable::NUMBER->value      => Str::padLeft(value: $number, length: $padLength ?? 0, pad: 0),
