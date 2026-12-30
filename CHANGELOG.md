@@ -4,6 +4,10 @@ All notable changes to `kolaybi/numerator` will be documented in this file.
 
 ---
 
+### v1.4.4 (2026-12-30)
+- **Date Fix**
+  - `%YYYY`, `%YY`, `%MM`, `%M`, `%DD` and `%D` now follow the date in Turkey (`Europe/Istanbul`) instead of the application timezone; between 00:00 and 03:00 a number no longer carries the previous day, month or year when the application runs in UTC
+
 ### v1.4.3 (2026-11-18)
 - **Number Validation Fix**
   - `createNumeratorSequence()` applies the type's `min` / `max` interval only to digit-only numbers; a number that merely looks numeric to PHP (e.g. `4E12026001392240`, read as scientific notation) no longer fails with a `TypeError`

@@ -3,11 +3,13 @@
 namespace KolayBi\Numerator\Tests\Utils;
 
 use Generator;
+use Illuminate\Support\Carbon;
 use KolayBi\Numerator\Tests\TestCase;
 use KolayBi\Numerator\Utils\Formatter;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 
 #[CoversClass(Formatter::class)]
 class FormatterTest extends TestCase
@@ -53,5 +55,16 @@ class FormatterTest extends TestCase
         yield 'Case-30' => ['2300003000-OO', null, 'OO', '%D%NUMBER', 8, 3000];
         yield 'Case-31' => ['DD-3100-PP', 'DD', 'PP', '%NUMBER', null, 3100];
         yield 'Case-32' => ['0003200-QQ', null, 'QQ', '%NUMBER', 7, 3200];
+    }
+
+    #[Test]
+    #[TestWith(['2026-12-31 20:30:00', '2026.12.31-1'])]
+    #[TestWith(['2026-12-31 21:30:00', '2027.01.01-1'])]
+    #[TestWith(['2027-01-02 09:00:00', '2027.01.02-1'])]
+    public function testFormatUsesTheDateInTurkey(string $utcNow, string $expected): void
+    {
+        Carbon::setTestNow($utcNow);
+
+        $this->assertSame($expected, Formatter::format('%YYYY.%MM.%DD-%NUMBER', 1));
     }
 }
